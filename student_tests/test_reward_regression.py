@@ -27,9 +27,19 @@ CASES = [
     ("   Đáp số: 12", "12", False),
     ("Đáp số: 12\nKết thúc phép tính 12", "12", False),
     ("**Đáp số: 12**", "12", False),
+    ("Tồn kho ròng.\nĐáp số: 100-35", "-35", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Biểu thức trừ chưa tính gọn trên dòng cuối ('Đáp số: 100-35', giá trị thật là 65): "
+        "weak_verifier dùng regex r'-?[0-9]+' nên tách dấu trừ hai ngôi '-' thành dấu âm của '-35' "
+        "và chấm đúng nhầm với đáp án '-35', trong khi C1 yêu cầu fullmatch đúng một số nguyên chuẩn."
+    ),
+    "text": "Tồn kho ròng.\nĐáp số: 100-35",
+    "answer": "-35",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
